@@ -303,9 +303,14 @@ convertBtn.addEventListener('click', async () => {
       }
     });
 
-    if (!init.sessionId) {
-      throw new Error('Geen sessie ontvangen van de server. Respons: ' + JSON.stringify(init.json));
+    if (init.json && init.json.error) {
+      throw new Error(init.json.error.message || JSON.stringify(init.json.error));
     }
+    if (!init.json || !init.json.result) {
+      throw new Error('Ongeldig antwoord bij initialize. Respons: ' + JSON.stringify(init.json));
+    }
+    // Let op: deze server draait stateless (StreamableHTTPSessionManager stateless=True),
+    // dus een ontbrekende Mcp-Session-Id-header is normaal en geen fout.
 
     await mcpRequest({ jsonrpc: "2.0", method: "notifications/initialized" }, init.sessionId);
 

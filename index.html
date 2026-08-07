@@ -3,368 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Markitdown test-UI</title>
-<style>
-  :root {
-    --bg: #0f1115;
-    --panel: #171a21;
-    --border: #2a2e37;
-    --text: #e7e9ee;
-    --muted: #8b90a0;
-    --accent: #5b8cff;
-    --accent-hover: #7aa0ff;
-    --ok: #4ade80;
-    --err: #f87171;
-    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 48px 20px;
-  }
-  .wrap { width: 100%; max-width: 720px; }
-  h1 { font-size: 1.4rem; margin: 0 0 4px; }
-  .sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 28px; }
-  .sub code { color: var(--text); }
-
-  .dropzone {
-    border: 2px dashed var(--border);
-    border-radius: 12px;
-    padding: 36px 20px;
-    text-align: center;
-    cursor: pointer;
-    transition: border-color .15s, background .15s;
-    background: var(--panel);
-  }
-  .dropzone:hover, .dropzone.drag { border-color: var(--accent); background: #1b2030; }
-  .dropzone p { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; }
-  .dropzone strong { color: var(--text); }
-  input[type=file] { display: none; }
-
-  .file-row {
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 14px;
-    padding: 10px 14px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 0.88rem;
-  }
-  .file-row.show { display: flex; }
-  .file-row .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .file-row .size { color: var(--muted); margin-left: 10px; flex-shrink: 0; }
-
-  button.primary {
-    margin-top: 18px;
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    background: var(--accent);
-    color: white;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background .15s;
-  }
-  button.primary:hover:not(:disabled) { background: var(--accent-hover); }
-  button.primary:disabled { opacity: .5; cursor: not-allowed; }
-
-  .status {
-    margin-top: 14px;
-    font-size: 0.85rem;
-    color: var(--muted);
-    display: none;
-  }
-  .status.show { display: block; }
-  .status.err { color: var(--err); }
-  .status.ok { color: var(--ok); }
-
-  .result {
-    display: none;
-    margin-top: 22px;
-  }
-  .result.show { display: block; }
-  .result-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 8px;
-  }
-  .result-head h2 { font-size: 0.95rem; margin: 0; }
-  .result-head button {
-    background: none;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    border-radius: 6px;
-    padding: 4px 10px;
-    font-size: 0.8rem;
-    cursor: pointer;
-  }
-  .result-head button:hover { color: var(--text); border-color: var(--accent); }
-  pre.output {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px;
-    max-height: 420px;
-    overflow: auto;
-    font-family: var(--mono);
-    font-size: 0.82rem;
-    line-height: 1.5;
-    white-space: pre-wrap;
-    word-break: break-word;
-    margin: 0;
-  }
-
-  .note {
-    margin-top: 24px;
-    padding: 12px 14px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 0.78rem;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-</style>
+<title>Convert — putthatonline</title>
+<meta name="description" content="Zet PDF, Word, PowerPoint, Excel, HTML en afbeeldingen lokaal in je browser om naar Markdown. Geen account, geen opslag van je bestand op deze pagina.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235b8cff'/%3E%3Cpath d='M9 21V11l7 7 7-7v10' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
-  <h1>Markitdown test-UI</h1>
-  <p class="sub">Upload een bestand — wordt via <code>markitdown.putthatonline.com</code> omgezet naar Markdown.</p>
+<a class="skip-link" href="#main">Naar hoofdinhoud</a>
 
-  <div class="dropzone" id="dropzone">
-    <strong>Klik om een bestand te kiezen</strong>
-    <p>of sleep het hierheen — PDF, Word, PowerPoint, afbeelding, HTML, etc.</p>
-    <input type="file" id="fileInput">
-  </div>
+<header class="site-header">
+  <span class="brand"><span class="dot">put</span>thatonline<span class="scope">convert</span></span>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Wissel tussen licht en donker thema">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+  </button>
+</header>
 
-  <div class="file-row" id="fileRow">
-    <span class="name" id="fileName"></span>
-    <span class="size" id="fileSize"></span>
-  </div>
+<main id="main">
+  <div>
+    <div class="hero">
+      <h1>Bestand omzetten naar Markdown</h1>
+      <p>Sleep een bestand hierheen of kies er een — de omzetting draait via
+        <code>markitdown.putthatonline.com</code> en het resultaat verschijnt hieronder, klaar om te
+        kopiëren of te downloaden.</p>
+    </div>
 
-  <button class="primary" id="convertBtn" disabled>Zet om naar Markdown</button>
+    <div class="card">
+      <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-describedby="dropzoneHelp">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        <strong>Klik om een bestand te kiezen</strong>
+        <p id="dropzoneHelp">of sleep het hierheen — PDF, Word, PowerPoint, Excel, afbeelding, HTML, e.a.</p>
+        <input type="file" id="fileInput" aria-label="Bestand kiezen">
+      </div>
 
-  <div class="status" id="status"></div>
+      <div class="file-row" id="fileRow">
+        <div class="meta">
+          <span class="name" id="fileName"></span>
+          <span class="size" id="fileSize"></span>
+        </div>
+        <button class="clear" id="clearFile" type="button">Verwijderen</button>
+      </div>
 
-  <div class="result" id="result">
-    <div class="result-head">
-      <h2>Resultaat</h2>
-      <div style="display:flex; gap:8px;">
-        <button id="copyBtn">Kopiëren</button>
-        <button id="downloadBtn">Downloaden (.md)</button>
+      <button class="primary" id="convertBtn" disabled type="button">
+        <span class="spinner" aria-hidden="true"></span>
+        <span class="btn-label">Zet om naar Markdown</span>
+      </button>
+
+      <ol class="steps" id="steps">
+        <li>Uploaden</li>
+        <li>Versturen</li>
+        <li>Omzetten</li>
+      </ol>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+
+      <div class="result" id="result">
+        <div class="result-head">
+          <h2>Resultaat</h2>
+          <span class="result-meta" id="resultMeta"></span>
+          <div class="result-actions">
+            <button id="copyBtn" type="button">Kopiëren</button>
+            <button id="downloadBtn" type="button">Downloaden (.md)</button>
+          </div>
+        </div>
+        <pre class="output" id="output"></pre>
       </div>
     </div>
-    <pre class="output" id="output"></pre>
   </div>
 
-  <div class="note">
-    Dit is een testprototype, geen onderdeel van de definitieve landingspagina-stijl.
-    Werkt de omzetting niet en zie je in de statusregel iets als "Failed to fetch"? Dat wijst
-    op een CORS-beperking van de server, niet op een fout bestand — laat het weten, dan lossen
-    we dat serverkant op. Grote bestanden (&gt; ~5&nbsp;MB) kunnen mislukken doordat het bestand
-    als tekst (base64) wordt meegestuurd, wat de omvang met ongeveer een derde vergroot.
-  </div>
-</div>
+  <aside class="side">
+    <div class="card">
+      <h2>Privacy &amp; veiligheid</h2>
+      <ul class="trust-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><strong>Geen opslag hier</strong>Deze pagina bewaart je bestand nergens — het resultaat leeft alleen in je browser, tot je de pagina sluit.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><strong>Eén bestemming</strong>Je bestand gaat alleen naar de conversieserver van putthatonline, verder nergens naartoe.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><strong>Geen trackers</strong>Geen analytics, geen cookies, geen scripts van derden.</span>
+        </li>
+      </ul>
+    </div>
 
-<script>
-const MCP_URL = "/mcp/"; // relatief: nginx proxyt dit server-naar-server naar markitdown.putthatonline.com, geen CORS
-const MAX_SIZE = 8 * 1024 * 1024; // 8 MB ruwe bestandsgrootte, zachte grens
+    <div class="card">
+      <h2>Ondersteunde bestanden</h2>
+      <div class="formats">
+        <span>PDF</span><span>DOCX</span><span>PPTX</span><span>XLSX</span>
+        <span>HTML</span><span>CSV</span><span>PNG</span><span>JPG</span>
+      </div>
+      <p class="hint hint-spaced">Maximaal 20&nbsp;MB per bestand. Boven ~8&nbsp;MB kan de omzetting soms mislukken.</p>
+    </div>
+  </aside>
+</main>
 
-const dropzone = document.getElementById('dropzone');
-const fileInput = document.getElementById('fileInput');
-const fileRow = document.getElementById('fileRow');
-const fileName = document.getElementById('fileName');
-const fileSize = document.getElementById('fileSize');
-const convertBtn = document.getElementById('convertBtn');
-const statusEl = document.getElementById('status');
-const resultEl = document.getElementById('result');
-const outputEl = document.getElementById('output');
-const copyBtn = document.getElementById('copyBtn');
+<footer>
+  <span>© 2026 putthatonline</span>
+  <span>Testomgeving — voor feedback: laat het weten via je gebruikelijke contact.</span>
+</footer>
 
-let selectedFile = null;
-
-dropzone.addEventListener('click', () => fileInput.click());
-dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('drag'); });
-dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
-dropzone.addEventListener('drop', (e) => {
-  e.preventDefault();
-  dropzone.classList.remove('drag');
-  if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
-});
-fileInput.addEventListener('change', () => {
-  if (fileInput.files.length) handleFile(fileInput.files[0]);
-});
-
-function handleFile(file) {
-  selectedFile = file;
-  fileName.textContent = file.name;
-  fileSize.textContent = formatSize(file.size);
-  fileRow.classList.add('show');
-  convertBtn.disabled = false;
-  hideStatus();
-  resultEl.classList.remove('show');
-
-  if (file.size > MAX_SIZE) {
-    showStatus(`Let op: dit bestand is ${formatSize(file.size)} — als base64-data kan dat mislukken. Proberen kan alsnog.`, 'err');
-  }
-}
-
-function formatSize(bytes) {
-  if (bytes < 1024) return bytes + ' B';
-  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-  return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
-}
-
-function showStatus(msg, kind) {
-  statusEl.textContent = msg;
-  statusEl.className = 'status show' + (kind ? ' ' + kind : '');
-}
-function hideStatus() {
-  statusEl.className = 'status';
-}
-
-function fileToDataURI(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-// Eén JSON-RPC-verzoek sturen naar de MCP-server, met of zonder sessie-header.
-// Verwerkt zowel een 'application/json'- als een 'text/event-stream'-antwoord.
-async function mcpRequest(body, sessionId) {
-  const headers = {
-    'Content-Type': 'application/json',
-    'Accept': 'application/json, text/event-stream'
-  };
-  if (sessionId) headers['Mcp-Session-Id'] = sessionId;
-
-  const resp = await fetch(MCP_URL, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify(body)
-  });
-
-  const newSessionId = resp.headers.get('Mcp-Session-Id') || sessionId;
-  const contentType = resp.headers.get('Content-Type') || '';
-
-  if (resp.status === 202) {
-    // Bevestiging zonder inhoud (bij notifications/initialized)
-    return { json: null, sessionId: newSessionId, status: resp.status };
-  }
-
-  const raw = await resp.text();
-
-  if (contentType.includes('text/event-stream')) {
-    // Haal het laatste "data: {...}"-blok uit de SSE-tekst
-    const lines = raw.split('\n').filter(l => l.startsWith('data:'));
-    const last = lines[lines.length - 1];
-    const jsonText = last ? last.replace(/^data:\s*/, '') : '{}';
-    return { json: JSON.parse(jsonText), sessionId: newSessionId, status: resp.status };
-  }
-
-  let json;
-  try { json = JSON.parse(raw); } catch (e) { json = { raw }; }
-  return { json, sessionId: newSessionId, status: resp.status };
-}
-
-convertBtn.addEventListener('click', async () => {
-  if (!selectedFile) return;
-  convertBtn.disabled = true;
-  resultEl.classList.remove('show');
-  showStatus('Bestand wordt gelezen...');
-
-  try {
-    const dataUri = await fileToDataURI(selectedFile);
-
-    showStatus('Verbinding maken met de server...');
-    const init = await mcpRequest({
-      jsonrpc: "2.0",
-      id: 1,
-      method: "initialize",
-      params: {
-        protocolVersion: "2025-06-18",
-        capabilities: {},
-        clientInfo: { name: "markitdown-test-ui", version: "1.0" }
-      }
-    });
-
-    if (init.json && init.json.error) {
-      throw new Error(init.json.error.message || JSON.stringify(init.json.error));
-    }
-    if (!init.json || !init.json.result) {
-      throw new Error('Ongeldig antwoord bij initialize. Respons: ' + JSON.stringify(init.json));
-    }
-    // Let op: deze server draait stateless (StreamableHTTPSessionManager stateless=True),
-    // dus een ontbrekende Mcp-Session-Id-header is normaal en geen fout.
-
-    await mcpRequest({ jsonrpc: "2.0", method: "notifications/initialized" }, init.sessionId);
-
-    showStatus('Bestand wordt omgezet...');
-    const callResult = await mcpRequest({
-      jsonrpc: "2.0",
-      id: 2,
-      method: "tools/call",
-      params: {
-        name: "convert_to_markdown",
-        arguments: { uri: dataUri }
-      }
-    }, init.sessionId);
-
-    if (callResult.json && callResult.json.error) {
-      throw new Error(callResult.json.error.message || JSON.stringify(callResult.json.error));
-    }
-
-    const content = callResult.json?.result?.content;
-    const text = Array.isArray(content) && content[0]?.text
-      ? content[0].text
-      : JSON.stringify(callResult.json, null, 2);
-
-    outputEl.textContent = text;
-    resultEl.classList.add('show');
-    showStatus('Klaar.', 'ok');
-  } catch (err) {
-    console.error(err);
-    showStatus('Mislukt: ' + err.message, 'err');
-  } finally {
-    convertBtn.disabled = false;
-  }
-});
-
-copyBtn.addEventListener('click', () => {
-  navigator.clipboard.writeText(outputEl.textContent).then(() => {
-    const orig = copyBtn.textContent;
-    copyBtn.textContent = 'Gekopieerd';
-    setTimeout(() => copyBtn.textContent = orig, 1500);
-  });
-});
-
-document.getElementById('downloadBtn').addEventListener('click', () => {
-  const baseName = selectedFile ? selectedFile.name.replace(/\.[^/.]+$/, '') : 'resultaat';
-  const blob = new Blob([outputEl.textContent], { type: 'text/markdown;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = baseName + '.md';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-});
-</script>
+<script src="app.js" defer></script>
 </body>
 </html>
